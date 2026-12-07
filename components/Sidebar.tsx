@@ -17,6 +17,7 @@ import {
   useTheme,
 } from '@esmalley/react-material-ui';
 import Link from 'next/link';
+import { sections } from './sections';
 
 
 const SidebarContents = ({
@@ -73,108 +74,6 @@ const SidebarContents = ({
       });
     });
   }, [pathname, scrollContainerRef]);
-
-  const sections = [
-    {
-      value: 'themeprovider',
-      name: 'ThemeProvider',
-    },
-    {
-      value: 'hooks',
-      name: 'Hooks',
-    },
-    {
-      value: 'layouts',
-      name: 'Layouts',
-      children: [
-        { value: 'columns', name: 'Columns' },
-        { value: 'wizard', name: 'Wizard' },
-      ],
-    },
-    {
-      value: 'containers',
-      name: 'Containers',
-      children: [
-        { value: 'paper', name: 'Paper' },
-        { value: 'chip', name: 'Chip' },
-        { value: 'slab', name: 'Slab' },
-        { value: 'tile', name: 'Tile' },
-      ],
-    },
-    {
-      value: 'text',
-      name: 'Text',
-      children: [
-        { value: 'typography', name: 'Typography' },
-        { value: 'codeblock', name: 'CodeBlock' },
-      ],
-    },
-    {
-      value: 'display',
-      name: 'Display',
-      children: [
-        { value: 'divider', name: 'Divider' },
-      ],
-    },
-    {
-      value: 'inputs',
-      name: 'Inputs',
-      children: [
-        { value: 'text', name: 'TextInput' },
-        { value: 'textarea', name: 'Textarea' },
-        { value: 'select', name: 'Select' },
-        { value: 'multiselect', name: 'MultiSelect' },
-        { value: 'date', name: 'DateInput' },
-        { value: 'calendar', name: 'Calendar' },
-        { value: 'multiple', name: 'MultiPicker' },
-        { value: 'toggle', name: 'Switch' },
-        { value: 'validation', name: 'Forms & validation' },
-      ],
-    },
-    {
-      value: 'buttons',
-      name: 'Buttons',
-      children: [
-        { value: 'button', name: 'Button' },
-        { value: 'iconbutton', name: 'IconButton' },
-        { value: 'tab', name: 'Tab' },
-      ],
-    },
-    {
-      value: 'overlay',
-      name: 'Overlay',
-      children: [
-        { value: 'drawer', name: 'Drawer' },
-        { value: 'plane', name: 'Plane' },
-        { value: 'tooltip', name: 'Tooltip' },
-        { value: 'toast', name: 'Toast' },
-      ],
-    },
-    {
-      value: 'tables',
-      name: 'Tables',
-      children: [
-        { value: 'table', name: 'Table' },
-        { value: 'virtualtable', name: 'VirtualTable' },
-      ],
-    },
-    {
-      value: 'icons',
-      name: 'Icons',
-    },
-    {
-      value: 'modal',
-      name: 'Modal',
-    },
-    {
-      value: 'menu',
-      name: 'Menu',
-    },
-    {
-      value: 'loading',
-      name: 'Loading states',
-    },
-  ];
 
   const getSidebarItemStyle = (path: string) => {
     const isActive = pathname === path;

@@ -1,0 +1,128 @@
+// The nav tree, shared by the sidebar and the search box so a new page shows up in both.
+export type Section = {
+  value: string;
+  name: string;
+  children?: { value: string; name: string }[];
+};
+
+export const sections: Section[] = [
+  {
+    value: 'themeprovider',
+    name: 'ThemeProvider',
+  },
+  {
+    value: 'hooks',
+    name: 'Hooks',
+  },
+  {
+    value: 'layouts',
+    name: 'Layouts',
+    children: [
+      { value: 'columns', name: 'Columns' },
+      { value: 'wizard', name: 'Wizard' },
+    ],
+  },
+  {
+    value: 'containers',
+    name: 'Containers',
+    children: [
+      { value: 'paper', name: 'Paper' },
+      { value: 'chip', name: 'Chip' },
+      { value: 'slab', name: 'Slab' },
+      { value: 'tile', name: 'Tile' },
+    ],
+  },
+  {
+    value: 'text',
+    name: 'Text',
+    children: [
+      { value: 'typography', name: 'Typography' },
+      { value: 'codeblock', name: 'CodeBlock' },
+    ],
+  },
+  {
+    value: 'display',
+    name: 'Display',
+    children: [
+      { value: 'divider', name: 'Divider' },
+    ],
+  },
+  {
+    value: 'inputs',
+    name: 'Inputs',
+    children: [
+      { value: 'text', name: 'TextInput' },
+      { value: 'textarea', name: 'Textarea' },
+      { value: 'select', name: 'Select' },
+      { value: 'multiselect', name: 'MultiSelect' },
+      { value: 'date', name: 'DateInput' },
+      { value: 'calendar', name: 'Calendar' },
+      { value: 'multiple', name: 'MultiPicker' },
+      { value: 'toggle', name: 'Switch' },
+      { value: 'validation', name: 'Forms & validation' },
+    ],
+  },
+  {
+    value: 'buttons',
+    name: 'Buttons',
+    children: [
+      { value: 'button', name: 'Button' },
+      { value: 'iconbutton', name: 'IconButton' },
+      { value: 'tab', name: 'Tab' },
+    ],
+  },
+  {
+    value: 'overlay',
+    name: 'Overlay',
+    children: [
+      { value: 'drawer', name: 'Drawer' },
+      { value: 'plane', name: 'Plane' },
+      { value: 'tooltip', name: 'Tooltip' },
+      { value: 'toast', name: 'Toast' },
+    ],
+  },
+  {
+    value: 'tables',
+    name: 'Tables',
+    children: [
+      { value: 'table', name: 'Table' },
+      { value: 'virtualtable', name: 'VirtualTable' },
+    ],
+  },
+  {
+    value: 'icons',
+    name: 'Icons',
+  },
+  {
+    value: 'modal',
+    name: 'Modal',
+  },
+  {
+    value: 'menu',
+    name: 'Menu',
+  },
+  {
+    value: 'loading',
+    name: 'Loading states',
+  },
+];
+
+export type SearchPage = { path: string; name: string; group: string };
+
+/** Every reachable page, flattened, with paths built the same way the sidebar builds them. */
+export const searchPages = (): SearchPage[] => {
+  const pages: SearchPage[] = [{ path: '/', name: 'Getting started', group: 'Pages' }];
+
+  for (const section of sections) {
+    if (!section.children?.length) {
+      pages.push({ path: `/${section.value}`, name: section.name, group: 'Pages' });
+      continue;
+    }
+
+    for (const child of section.children) {
+      pages.push({ path: `/${section.value}/${child.value}`, name: child.name, group: section.name });
+    }
+  }
+
+  return pages;
+};
