@@ -1,6 +1,7 @@
 'use client';
 
 import AddIcon from '@esmalley/react-material-icons/Add';
+import AssessmentIcon from '@esmalley/react-material-icons/Assessment';
 import { CodeBlock, Columns, Divider, getToaster, IconButton, Paper, Typography } from '@esmalley/react-material-ui';
 import PropsTable from '../../../components/PropsTable';
 
@@ -30,6 +31,37 @@ export default function Page() {
           <Paper style={{ width: '100%', height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             Paper
           </Paper>
+        `} />
+       <Divider />
+
+       <Typography type='h6' style={{ marginBottom: 10 }}>Title</Typography>
+       <Typography type='body1' style={{ marginBottom: 10 }}>
+         A title (and optional icon) renders above the surface. The title and surface are one element, so in Columns or any grid they stay together as a single item.
+       </Typography>
+       <Paper title='Statistics' titleIcon={<AssessmentIcon />} style={{ width: '100%', height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Titled paper</Paper>
+       <CodeBlock code={`
+          import { Paper } from '@esmalley/react-material-ui';
+          import AssessmentIcon from '@esmalley/react-material-icons/Assessment';
+
+          <Paper
+            title='Statistics'
+            titleIcon={<AssessmentIcon />}
+            style={{ width: '100%', height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}
+          >
+            Titled paper
+          </Paper>
+        `} />
+       <Columns numberOfColumns={2} style={{ marginTop: 20 }}>
+         <Paper title='Offense' style={{ height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Left</Paper>
+         <Paper title='Defense' style={{ height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Right</Paper>
+       </Columns>
+       <CodeBlock code={`
+          import { Columns, Paper } from '@esmalley/react-material-ui';
+
+          <Columns numberOfColumns={2}>
+            <Paper title='Offense' style={{ height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Left</Paper>
+            <Paper title='Defense' style={{ height: 100, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Right</Paper>
+          </Columns>
         `} />
        <Divider />
 
@@ -102,6 +134,8 @@ export default function Page() {
         note='In light mode the background is white at every elevation - elevation only changes the shadow. In dark mode it also lightens the surface.'
         rows={[
           { name: 'children', type: 'React.ReactNode', required: true, description: 'Surface content.' },
+          { name: 'title', type: 'string', default: "''", description: 'Heading (h6) rendered above the surface. Title and surface are one element, so they lay out as a single item in Columns or any grid / flex parent.' },
+          { name: 'titleIcon', type: 'React.JSX.Element | null', default: 'null', description: 'Icon shown left of the title. Either prop alone renders the title row.' },
           { name: 'elevation', type: 'number', default: '3', description: 'Shadow depth, and in dark mode how far the surface lifts toward grey.' },
           { name: 'transparency', type: 'number', default: '0', description: 'Alpha applied to the background, 0 to 1.' },
           { name: 'hover', type: 'boolean', default: 'false', description: 'Adds a hover wash. Pair it with onClick.' },
