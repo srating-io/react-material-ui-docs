@@ -5,6 +5,10 @@ import DarkModeIcon from '@esmalley/react-material-icons/ModeNight';
 import LightModeIcon from '@esmalley/react-material-icons/LightMode';
 import { Code as GitHubIcon } from '@esmalley/react-material-icons/Code';
 import OpenInNewIcon from '@esmalley/react-material-icons/OpenInNew';
+import SearchIcon from '@esmalley/react-material-icons/Search';
+import ArrowBackIcon from '@esmalley/react-material-icons/ArrowBack';
+
+import { useState } from 'react';
 
 import sratingLogo from '../public/favicon-32x32.png';
 
@@ -12,6 +16,7 @@ import sratingLogo from '../public/favicon-32x32.png';
 import { Objector, Style } from '@esmalley/ts-utils';
 import { IconButton, Tooltip, Typography, useTheme, useWindowDimensions } from '@esmalley/react-material-ui';
 import { set_theme_mode } from '../app/contents';
+import Search from './Search';
 
 const getLogoColorPrimary = (): string => {
   const theme = useTheme();
@@ -32,6 +37,7 @@ const Header = () => {
   const theme = useTheme();
 
   const { width } = useWindowDimensions();
+  const [fullSearch, setFullSearch] = useState(false);
 
   const logoPrimaryColor = getLogoColorPrimary();
   const logoSecondaryColor = getLogoColorSecondary();
@@ -77,6 +83,24 @@ const Header = () => {
   };
 
 
+  // Narrow screens trade the whole toolbar for a full-width search box.
+  const compactSearch = width < 625;
+
+  if (compactSearch && fullSearch) {
+    return (
+      <div className={Style.getStyleClassName(headerStyle)}>
+        <div style = {{ padding: '0px 20px' }}>
+          <div className = {Style.getStyleClassName(toolBarStyle)}>
+            <IconButton style = {{ color: '#fff' }} value = 'back' icon = {<ArrowBackIcon style = {{ fontSize: 24 }} />} onClick = {() => setFullSearch(false)} />
+            <div style = {{ width: '100%', marginLeft: 10 }}>
+              <Search focus onNavigate = {() => setFullSearch(false)} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={Style.getStyleClassName(headerStyle)}>
       <div style = {{ padding: '0px 20px' }}>
@@ -98,6 +122,11 @@ const Header = () => {
             </Tooltip>
           </div>
           <div style={{ display: 'flex', alignItems: 'center' }}>
+            {
+              compactSearch ?
+                <IconButton style = {iconStyle} value = 'search' icon = {<SearchIcon />} onClick = {() => setFullSearch(true)} /> :
+                <div style = {{ marginRight: 5 }}><Search /></div>
+            }
             <Tooltip text={(theme.mode === 'dark' ? 'Light mode' : 'Dark mode')}>
               <IconButton
                 style = {iconStyle}

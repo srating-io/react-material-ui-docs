@@ -107,15 +107,16 @@ export const sections: Section[] = [
   },
 ];
 
-export type SearchPage = { path: string; name: string; group: string };
+// Top-level pages have no group.
+export type SearchPage = { path: string; name: string; group?: string };
 
 /** Every reachable page, flattened, with paths built the same way the sidebar builds them. */
 export const searchPages = (): SearchPage[] => {
-  const pages: SearchPage[] = [{ path: '/', name: 'Getting started', group: 'Pages' }];
+  const pages: SearchPage[] = [{ path: '/', name: 'Getting started' }];
 
   for (const section of sections) {
     if (!section.children?.length) {
-      pages.push({ path: `/${section.value}`, name: section.name, group: 'Pages' });
+      pages.push({ path: `/${section.value}`, name: section.name });
       continue;
     }
 

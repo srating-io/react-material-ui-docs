@@ -16,12 +16,13 @@
   "scripts": {
     "dev": "next dev -p 3002",
     "coverage": "node scripts/check-docs-coverage.mjs",
-    "prebuild": "npm run icons && npm run coverage",
+    "prebuild": "npm run icons && npm run search-index && npm run coverage",
     "build": "node scripts/build.mjs",
     "start": "next start -p 3002",
     "cluster": "cross-env NODE_ENV=production node server.js",
     "icons": "node scripts/generate-icons.mjs",
-    "predev": "npm run icons"
+    "search-index": "node scripts/generate-search-index.mjs",
+    "predev": "npm run icons && npm run search-index"
   },
   "devDependencies": {
     "@types/node": "26.6.6",

@@ -33,3 +33,6 @@ yarn-error.log*
 
 # agent worktrees
 .claude/
+
+# generated heading index - npm run search-index
+/components/search-index.json
