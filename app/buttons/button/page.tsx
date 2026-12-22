@@ -11,7 +11,7 @@ export default function Page() {
     <div style={{ padding: 20 }}>
       <Typography type='h5' style={{ marginBottom: 20 }}>Button</Typography>
       <Typography type='body1' style={{ marginBottom: 10 }}>
-        The Button component is a fundamental interactive element. It supports various types, styles (ink), and states (disabled).
+        The Button component is a fundamental interactive element. It supports various types, styles (ink, outline), and states (disabled).
       </Typography>
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Types</Typography>
@@ -37,6 +37,22 @@ export default function Page() {
 
         <Button title='Standard ink' value={1} onClick={() => getToaster().add('clicked standard ink', 'success')} ink />
         <Button title='Select ink' value={1} type='select' onClick={() => getToaster().add('clicked select ink', 'success')} ink />
+      `} />
+      <Divider style={{ margin: '10px 0px' }} />
+
+      <Typography type='h6' style={{ marginBottom: 10 }}>Outline</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        A border and no fill. Useful for marking the selected one of several ink buttons.
+      </Typography>
+      <Columns>
+        <Button title='Standard outline' value={1} onClick={() => getToaster().add('clicked standard outline', 'success')} outline />
+        <Button title='Select outline' value={1} type='select' onClick={() => getToaster().add('clicked select outline', 'success')} outline buttonStyle={{ padding: '0px 10px' }} />
+      </Columns>
+      <CodeBlock code={`
+        import { Button, getToaster } from '@esmalley/react-material-ui';
+
+        <Button title='Standard outline' value={1} onClick={() => getToaster().add('clicked standard outline', 'success')} outline />
+        <Button title='Select outline' value={1} type='select' onClick={() => getToaster().add('clicked select outline', 'success')} outline buttonStyle={{ padding: '0px 10px' }} />
       `} />
       <Divider style={{ margin: '10px 0px' }} />
 
@@ -119,6 +135,7 @@ export default function Page() {
           { name: 'htmlType', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'The native type attribute. Defaults to button so the component never submits a form unintentionally.' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Greys the button out and removes the hover treatment.' },
           { name: 'ink', type: 'boolean', default: 'false', description: 'Renders a transparent, text-only button instead of a filled one.' },
+          { name: 'outline', type: 'boolean', default: 'false', description: 'Renders a transparent button with a border in the text color. Wins over ink when both are set.' },
           { name: 'autoFocus', type: 'boolean', default: 'false', description: 'Focuses the button on mount.' },
           { name: 'startIcon', type: 'React.JSX.Element | null', default: 'null', description: 'Rendered before the title.' },
           { name: 'endIcon', type: 'React.JSX.Element | null', default: 'null', description: "Rendered after the title. Replaces the arrow that type='select' would add." },
