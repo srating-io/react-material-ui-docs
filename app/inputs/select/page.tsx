@@ -138,6 +138,23 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Keyboard</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        Tab to the field and the menu opens. Arrow keys move the highlight, Enter picks, Escape closes. Once
+        closed, Space, Enter or the down arrow opens it again.
+      </Typography>
+      <Columns numberOfColumns={3}>
+        <ControlledSelect label='Tab here' placeholder='Pick with the keyboard' />
+      </Columns>
+      <CodeBlock code={`
+        import { Columns, Select } from '@esmalley/react-material-ui';
+
+        <Columns numberOfColumns={3}>
+          <ControlledSelect label='Tab here' placeholder='Pick with the keyboard' />
+        </Columns>
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Disabled</Typography>
       <Columns numberOfColumns={3}>
         <ControlledSelect placeholder='Outlined' variant='outlined' disabled={true} />
@@ -249,7 +266,7 @@ export default function Page() {
         below are the props specific to this component.
       </Typography>
       <PropsTable
-        note='Focus opens the menu, and so does a click. Enter and Space do not, so this is not a drop-in replacement for a native select in a keyboard-only flow.'
+        note='Focus opens the menu, and so does a click, Enter, Space or the down arrow.'
         rows={[
           { name: 'options', type: 'SelectOption[]', description: 'The choices, each { label, value }. Required.' },
           { name: 'value', type: 'string | number | null', description: 'The selected value. null means nothing selected.' },
