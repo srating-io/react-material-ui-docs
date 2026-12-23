@@ -74,6 +74,19 @@ export default function Page() {
       `} />
       <Divider style={{ margin: '20px 0' }} />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Screen readers</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        Both are announced as a progress bar, with a percentage when determinate. Say what is loading with{' '}
+        <code>ariaLabel</code>. The value here is read as &quot;Uploading photo, {Math.round(progress)} percent&quot;.
+      </Typography>
+      <LinearProgress type='determinate' value={progress} ariaLabel='Uploading photo' />
+      <CodeBlock code={`
+        import { LinearProgress } from '@esmalley/react-material-ui';
+
+        <LinearProgress type='determinate' value={progress} ariaLabel='Uploading photo' />
+      `} />
+      <Divider style={{ margin: '20px 0' }} />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Backdrop</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>Backdrop renders in place rather than through a portal, and has no Escape handling. This demo closes on click or after three seconds.</Typography>
       <div style={{ height: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid #ccc', borderRadius: 4, marginBottom: 10 }}>
@@ -119,6 +132,7 @@ export default function Page() {
           { name: 'thickness', type: 'number', default: '3.6', description: 'Stroke width.' },
           { name: 'color', type: 'string', default: 'theme.info.main', description: 'Stroke colour.' },
           { name: 'containerStyle', type: 'React.CSSProperties', default: '{}', description: 'Merged into the svg wrapper.' },
+          { name: 'ariaLabel', type: 'string', default: "'Loading'", description: 'Names the progress for a screen reader.' },
           { name: 'circleStyle', type: 'React.CSSProperties', default: '{}', description: 'Merged into the circle element.' },
         ]}
       />
@@ -131,6 +145,7 @@ export default function Page() {
           { name: 'value', type: 'number', default: '0', description: 'Percentage 0 to 100, clamped. Only used when determinate.' },
           { name: 'color', type: 'string', default: 'theme.info.main', description: 'Bar colour.' },
           { name: 'containerStyle', type: 'React.CSSProperties', default: '{}', description: 'Merged into the 4px track.' },
+          { name: 'ariaLabel', type: 'string', default: "'Loading'", description: 'Names the progress for a screen reader.' },
         ]}
       />
 
