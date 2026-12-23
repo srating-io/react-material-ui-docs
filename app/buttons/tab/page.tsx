@@ -36,12 +36,14 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
-        note='Tab is a single tab, not a tab list. There is no container component and no arrow-key navigation - track the selected value yourself, as the example does.'
+        note='Tab is a single tab. For a whole row, Tabs adds arrow keys, scrolling and screen reader roles.'
         rows={[
           { name: 'title', type: 'string', required: true, description: 'Tab label.' },
           { name: 'value', type: 'string | number', required: true, description: 'Passed back as the second argument to onClick.' },
           { name: 'selected', type: 'boolean', required: true, description: 'Draws the underline. You own which tab is selected.' },
           { name: 'onClick', type: '(e: React.SyntheticEvent, value) => void', required: true, description: 'Click handler.' },
+          { name: 'disabled', type: 'boolean', default: 'false', description: 'Blocks the button.' },
+          { name: 'role / tabIndex / ariaControls', type: "'tab' / number / string", description: 'Set by Tabs. Leave them alone on a Tab of your own.' },
           { name: 'containerStyle', type: 'React.CSSProperties', default: '{}', description: 'Applied to the wrapper. Set backgroundColor here and the label contrast is recalculated.' },
           { name: 'buttonStyle', type: 'React.CSSProperties', default: '{}', description: 'Applied to the button element.' },
           { name: 'ref', type: 'RefObject<HTMLDivElement> | null', default: 'null', description: 'Attaches to the wrapper.' },

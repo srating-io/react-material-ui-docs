@@ -69,6 +69,7 @@ export const sections: Section[] = [
       { value: 'button', name: 'Button' },
       { value: 'iconbutton', name: 'IconButton' },
       { value: 'tab', name: 'Tab' },
+      { value: 'tabs', name: 'Tabs' },
     ],
   },
   {
