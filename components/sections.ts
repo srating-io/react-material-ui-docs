@@ -44,6 +44,7 @@ export const sections: Section[] = [
     value: 'display',
     name: 'Display',
     children: [
+      { value: 'avatar', name: 'Avatar' },
       { value: 'divider', name: 'Divider' },
     ],
   },
