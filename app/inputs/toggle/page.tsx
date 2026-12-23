@@ -70,6 +70,27 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Keyboard</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        Tab to a switch and press Space or Enter to toggle it. A disabled switch is skipped. Without a visible
+        label, pass <code>ariaLabel</code>{' '}so a screen reader can name it.
+      </Typography>
+      <Columns numberOfColumns={3}>
+        <ControlledInput label='Tab here, then press Space' value={false} />
+        <ControlledInput label='Skipped by Tab' value={false} disabled={true} />
+        <ControlledInput ariaLabel='Dark mode' value={true} />
+      </Columns>
+      <CodeBlock code={`
+        import { Switch } from '@esmalley/react-material-ui';
+
+        <Columns numberOfColumns={3}>
+          <ControlledInput label='Tab here, then press Space' value={false} />
+          <ControlledInput label='Skipped by Tab' value={false} disabled={true} />
+          <ControlledInput ariaLabel='Dark mode' value={true} />
+        </Columns>
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Disabled</Typography>
       <Columns numberOfColumns={3}>
         <ControlledInput label='I am disabled' value={false} disabled={true} />
@@ -85,13 +106,14 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
-        note='Switch does not take inputHandler, required, error or showError, and it renders no hidden checkbox - it will not take part in a native form submission. Enter activates it; Space does not.'
+        note='Switch does not take inputHandler, required, error or showError, and it renders no hidden checkbox - it will not take part in a native form submission. Space and Enter both toggle it.'
         rows={[
           { name: 'value', type: 'boolean', description: 'The controlled state. Note this is value, not checked.' },
           { name: 'defaultChecked', type: 'boolean', default: 'false', description: 'Initial state when uncontrolled.' },
           { name: 'onChange', type: '(value: boolean) => void', description: 'Called with the new state.' },
           { name: 'label', type: 'string', description: 'Text beside the track.' },
           { name: 'labelPlacement', type: '\'start\' | \'end\'', default: '\'start\'', description: 'Which side the label sits on.' },
+          { name: 'ariaLabel', type: 'string', description: 'Names the switch for a screen reader when there is no visible label.' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Fades the control and blocks interaction.' },
           { name: 'style', type: 'React.CSSProperties', default: '{}', description: 'Merged into the container.' },
         ]}
