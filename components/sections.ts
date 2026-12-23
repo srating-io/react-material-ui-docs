@@ -94,6 +94,10 @@ export const sections: Section[] = [
     name: 'Icons',
   },
   {
+    value: 'breadcrumbs',
+    name: 'Breadcrumbs',
+  },
+  {
     value: 'modal',
     name: 'Modal',
   },
