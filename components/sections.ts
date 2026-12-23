@@ -59,6 +59,7 @@ export const sections: Section[] = [
       { value: 'calendar', name: 'Calendar' },
       { value: 'multiple', name: 'MultiPicker' },
       { value: 'toggle', name: 'Switch' },
+      { value: 'slider', name: 'Slider' },
       { value: 'validation', name: 'Forms & validation' },
     ],
   },
