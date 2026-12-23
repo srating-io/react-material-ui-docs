@@ -50,10 +50,12 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
-        note='Drawer stays mounted while closed so it can animate off-screen, and it locks body scroll while open. There is no Escape handler and no focus trap.'
+        note='Drawer stays mounted while closed so it can animate off-screen, and it locks body scroll while open. Escape closes it, Tab stays inside while it is open, and focus returns to whatever opened it.'
         rows={[
           { name: 'open', type: 'boolean', required: true, description: 'Whether the panel is showing.' },
-          { name: 'onClose', type: '() => void', required: true, description: 'Called on a backdrop click.' },
+          { name: 'onClose', type: '() => void', required: true, description: 'Called on Escape and on a backdrop click.' },
+          { name: 'closeOnEscape', type: 'boolean', default: 'true', description: 'Whether Escape calls onClose. Only the overlay on top responds.' },
+          { name: 'ariaLabel', type: 'string', description: 'Names the drawer for a screen reader.' },
           { name: 'children', type: 'React.JSX.Element', required: true, description: 'Panel content. Set the panel size from here - there is no width prop.' },
           { name: 'position', type: '\'left\' | \'right\' | \'top\' | \'bottom\'', default: '\'left\'', description: 'Which edge the panel slides in from.' },
         ]}
