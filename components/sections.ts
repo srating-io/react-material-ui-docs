@@ -55,6 +55,7 @@ export const sections: Section[] = [
       { value: 'textarea', name: 'Textarea' },
       { value: 'select', name: 'Select' },
       { value: 'multiselect', name: 'MultiSelect' },
+      { value: 'checkbox', name: 'Checkbox' },
       { value: 'date', name: 'DateInput' },
       { value: 'calendar', name: 'Calendar' },
       { value: 'multiple', name: 'MultiPicker' },
