@@ -39,6 +39,30 @@ const DeletableChips = () => {
   );
 };
 
+const CountChips = () => {
+  const [selected, setSelected] = useState<string | number>('open');
+
+  return (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+      {[
+        { value: 'open', title: 'Open', count: 12 },
+        { value: 'review', title: 'In review', count: 3 },
+        { value: 'closed', title: 'Closed', count: 48 },
+      ].map((chip) => (
+        <Chip
+          key={chip.value}
+          title={chip.title}
+          value={chip.value}
+          count={chip.count}
+          filled={selected === chip.value}
+          onClick={(e, value) => setSelected(value)}
+          square
+        />
+      ))}
+    </div>
+  );
+};
+
 export default function Page() {
   const [clickableFilled, setClickableFilled] = useState(false);
   return (
@@ -115,13 +139,45 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Count</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        <code>count</code>{' '}adds a colored box at the end of the chip. <code>square</code>{' '}swaps the pill
+        for squared corners, and works with or without a count.
+      </Typography>
+      <CountChips />
+      <CodeBlock code={`
+        import { useState } from 'react';
+        import { Chip } from '@esmalley/react-material-ui';
+
+        const [selected, setSelected] = useState<string | number>('open');
+
+        {[
+          { value: 'open', title: 'Open', count: 12 },
+          { value: 'review', title: 'In review', count: 3 },
+          { value: 'closed', title: 'Closed', count: 48 },
+        ].map((chip) => (
+          <Chip
+            key={chip.value}
+            title={chip.title}
+            value={chip.value}
+            count={chip.count}
+            filled={selected === chip.value}
+            onClick={(e, value) => setSelected(value)}
+            square
+          />
+        ))}
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
         note='The chip is keyboard operable only when onClick is supplied. The delete affordance is always reachable and stops the click from propagating, so deleting never also fires onClick.'
         rows={[
           { name: 'title', type: 'string', required: true, description: 'Chip label.' },
           { name: 'value', type: 'string | number', required: true, description: 'Passed back as the second argument to onClick and onDelete.' },
-          { name: 'filled', type: 'boolean', default: 'false', description: 'Solid fill instead of the outlined treatment.' },
+          { name: 'count', type: 'string | number', description: 'Shown in a colored box at the end of the chip. Zero is shown.' },
+          { name: 'square', type: 'boolean', default: 'false', description: 'Squared corners instead of a pill.' },
+          { name: 'filled', type: 'boolean', description: 'Solid fill instead of the outlined treatment. On a clickable chip, pass true or false so screen readers announce whether it is selected.' },
           { name: 'onClick', type: '(e: React.SyntheticEvent, value) => void', description: 'Makes the chip interactive: pointer cursor, hover shade, tab stop, Enter and Space.' },
           { name: 'onDelete', type: '(e: React.SyntheticEvent, value) => void', description: 'Adds a trailing cancel icon with its own tab stop and Enter/Space handling.' },
           { name: 'style', type: 'React.CSSProperties', default: '{}', description: 'Merged last.' },
