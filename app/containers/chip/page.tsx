@@ -1,6 +1,6 @@
 'use client';
 
-import { Chip, CodeBlock, Divider, Typography } from '@esmalley/react-material-ui';
+import { Chip, CodeBlock, Divider, Typography, useTheme } from '@esmalley/react-material-ui';
 import PropsTable from '../../../components/PropsTable';
 import { useState } from 'react';
 
@@ -64,6 +64,7 @@ const CountChips = () => {
 };
 
 export default function Page() {
+  const theme = useTheme();
   const [clickableFilled, setClickableFilled] = useState(false);
   return (
     <div>
@@ -169,6 +170,21 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Count color</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        The box is blue, and green when the chip is filled. <code>countStyle</code>{' '}overrides either; the
+        number is white unless you also pass a <code>color</code>.
+      </Typography>
+      <Chip title='Overdue' value='overdue' count={4} countStyle={{ backgroundColor: theme.red[700] }} square />
+      <CodeBlock code={`
+        import { Chip, useTheme } from '@esmalley/react-material-ui';
+
+        const theme = useTheme();
+
+        <Chip title='Overdue' value='overdue' count={4} countStyle={{ backgroundColor: theme.red[700] }} square />
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
         note='The chip is keyboard operable only when onClick is supplied. The delete affordance is always reachable and stops the click from propagating, so deleting never also fires onClick.'
@@ -176,6 +192,7 @@ export default function Page() {
           { name: 'title', type: 'string', required: true, description: 'Chip label.' },
           { name: 'value', type: 'string | number', required: true, description: 'Passed back as the second argument to onClick and onDelete.' },
           { name: 'count', type: 'string | number', description: 'Shown in a colored box at the end of the chip. Zero is shown.' },
+          { name: 'countStyle', type: 'React.CSSProperties', default: '{}', description: 'Merged last onto the count box. Set backgroundColor to change its color.' },
           { name: 'square', type: 'boolean', default: 'false', description: 'Squared corners instead of a pill.' },
           { name: 'filled', type: 'boolean', description: 'Solid fill instead of the outlined treatment. On a clickable chip, pass true or false so screen readers announce whether it is selected.' },
           { name: 'onClick', type: '(e: React.SyntheticEvent, value) => void', description: 'Makes the chip interactive: pointer cursor, hover shade, tab stop, Enter and Space.' },
