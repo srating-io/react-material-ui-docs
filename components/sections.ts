@@ -26,6 +26,7 @@ export const sections: Section[] = [
     value: 'containers',
     name: 'Containers',
     children: [
+      { value: 'accordion', name: 'Accordion' },
       { value: 'paper', name: 'Paper' },
       { value: 'chip', name: 'Chip' },
       { value: 'slab', name: 'Slab' },
