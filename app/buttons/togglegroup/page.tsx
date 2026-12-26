@@ -192,7 +192,7 @@ export default function Page() {
           { name: "value", type: "T | null | undefined, or T[] with multiple", required: true, description: "What is picked." },
           { name: "onChange", type: "(value) => void", required: true, description: "Called with the new value. With multiple, an array in the order of the options." },
           { name: "multiple", type: "boolean", default: "false", description: "Lets any number be on." },
-          { name: "iconOnly", type: "boolean", default: "false", description: "Hides the labels. Every option needs an icon." },
+          { name: "iconOnly", type: "boolean", default: "false", description: "Hides the labels. An option without an icon keeps its label." },
           { name: "fullWidth", type: "boolean", default: "false", description: "Stretches across the container, every button the same width." },
           { name: "disabled", type: "boolean", default: "false", description: "Blocks the whole group." },
           { name: "ariaLabel", type: "string", description: "Names the group for a screen reader." },
