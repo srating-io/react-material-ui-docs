@@ -66,6 +66,7 @@ export const sections: Section[] = [
       { value: 'multiple', name: 'MultiPicker' },
       { value: 'radio', name: 'RadioGroup' },
       { value: 'toggle', name: 'Switch' },
+      { value: 'slider', name: 'Slider' },
       { value: 'validation', name: 'Forms & validation' },
     ],
   },
