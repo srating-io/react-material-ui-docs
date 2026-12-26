@@ -26,6 +26,7 @@ export const sections: Section[] = [
     value: 'containers',
     name: 'Containers',
     children: [
+      { value: 'accordion', name: 'Accordion' },
       { value: 'paper', name: 'Paper' },
       { value: 'chip', name: 'Chip' },
       { value: 'slab', name: 'Slab' },
@@ -44,7 +45,10 @@ export const sections: Section[] = [
     value: 'display',
     name: 'Display',
     children: [
+      { value: 'avatar', name: 'Avatar' },
+      { value: 'badge', name: 'Badge' },
       { value: 'divider', name: 'Divider' },
+      { value: 'info', name: 'Info' },
     ],
   },
   {
@@ -54,11 +58,15 @@ export const sections: Section[] = [
       { value: 'text', name: 'TextInput' },
       { value: 'textarea', name: 'Textarea' },
       { value: 'select', name: 'Select' },
+      { value: 'autocomplete', name: 'Autocomplete' },
       { value: 'multiselect', name: 'MultiSelect' },
+      { value: 'checkbox', name: 'Checkbox' },
       { value: 'date', name: 'DateInput' },
       { value: 'calendar', name: 'Calendar' },
       { value: 'multiple', name: 'MultiPicker' },
+      { value: 'radio', name: 'RadioGroup' },
       { value: 'toggle', name: 'Switch' },
+      { value: 'slider', name: 'Slider' },
       { value: 'validation', name: 'Forms & validation' },
     ],
   },
@@ -95,12 +103,20 @@ export const sections: Section[] = [
     name: 'Icons',
   },
   {
+    value: 'breadcrumbs',
+    name: 'Breadcrumbs',
+  },
+  {
     value: 'modal',
     name: 'Modal',
   },
   {
     value: 'menu',
     name: 'Menu',
+  },
+  {
+    value: 'pagination',
+    name: 'Pagination',
   },
   {
     value: 'loading',
