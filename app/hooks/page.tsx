@@ -134,6 +134,11 @@ export default function Page() {
         ]}
       />
       <Typography type='body2' style={{ marginBottom: 10 }}>
+        <code>useBaseInputLogic</code>{' '}is what all of them are built on. Use it directly for a value that is
+        not text or a list. Its second argument takes <code>isEmpty</code>, which decides what fails{' '}
+        <code>required</code>, for an input where a falsy value such as 0 is a real answer.
+      </Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
         If you build an input on these, register it with the form handler and support both controlled and
         uncontrolled use, the way the built-in inputs do. See{' '}
         <Typography type='a' href='/inputs/validation' style={{ color: theme.link.primary }}>
