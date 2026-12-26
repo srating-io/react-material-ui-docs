@@ -75,6 +75,7 @@ export const sections: Section[] = [
     name: 'Buttons',
     children: [
       { value: 'button', name: 'Button' },
+      { value: 'togglegroup', name: 'ToggleGroup' },
       { value: 'iconbutton', name: 'IconButton' },
       { value: 'tab', name: 'Tab' },
       { value: 'tabs', name: 'Tabs' },
