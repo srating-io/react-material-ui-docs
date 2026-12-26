@@ -60,6 +60,7 @@ export const sections: Section[] = [
       { value: 'select', name: 'Select' },
       { value: 'autocomplete', name: 'Autocomplete' },
       { value: 'multiselect', name: 'MultiSelect' },
+      { value: 'checkbox', name: 'Checkbox' },
       { value: 'date', name: 'DateInput' },
       { value: 'calendar', name: 'Calendar' },
       { value: 'multiple', name: 'MultiPicker' },
