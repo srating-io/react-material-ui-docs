@@ -79,7 +79,7 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
-        note='IconButtonProps extends the div attributes, so anything else you pass lands on the wrapper. className and onClick are the two it will not let you override.'
+        note='IconButtonProps extends the div attributes, so anything else you pass lands on the wrapper, except aria-label and aria-describedby, which go on the button itself. className and onClick are the two it will not let you override.'
         rows={[
           { name: 'icon', type: 'React.JSX.Element', required: true, description: 'The icon to render. Size it with the icon style prop.' },
           { name: 'value', type: 'string | number', required: true, description: 'Passed back as the second argument to onClick.' },

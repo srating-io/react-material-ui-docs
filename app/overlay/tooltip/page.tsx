@@ -104,6 +104,22 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Screen readers</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        While it shows, the tooltip is linked to its element with <code>aria-describedby</code>, so it is read
+        out after the name. It describes a control rather than naming it, so an icon on its own still needs an{' '}
+        <code>aria-label</code>.
+      </Typography>
+      <Tooltip text='Shows how this value is worked out'>
+        <IconButton aria-label='More information' icon={<InfoIcon style={{ fontSize: 30 }} />} value={10} onClick={() => {}} />
+      </Tooltip>
+      <CodeBlock code={`
+        <Tooltip text='Shows how this value is worked out'>
+          <IconButton aria-label='More information' icon={<InfoIcon style={{ fontSize: 30 }} />} value={10} onClick={() => {}} />
+        </Tooltip>
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Custom styles</Typography>
       <Tooltip
         text='Custom styled tooltip'
