@@ -112,6 +112,10 @@ export const sections: Section[] = [
     name: 'Menu',
   },
   {
+    value: 'pagination',
+    name: 'Pagination',
+  },
+  {
     value: 'loading',
     name: 'Loading states',
   },
