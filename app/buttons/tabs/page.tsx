@@ -32,6 +32,26 @@ const Weeks = () => {
   return <Tabs options={weeks} value={week} onChange={setWeek} ariaLabel='Week' />;
 };
 
+const Inbox = () => {
+  const [folder, setFolder] = useState('all');
+  const [unread, setUnread] = useState(3);
+
+  const folders = [
+    { label: 'All', value: 'all' },
+    { label: 'Unread', value: 'unread', badge: unread },
+    { label: 'Sent', value: 'sent' },
+  ];
+
+  const open = (value: string) => {
+    setFolder(value);
+    if (value === 'unread') {
+      setUnread(0);
+    }
+  };
+
+  return <Tabs options={folders} value={folder} onChange={open} ariaLabel='Inbox' />;
+};
+
 const Bar = () => {
   const theme = useTheme();
   const [view, setView] = useState('schedule');
@@ -114,6 +134,40 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>With a count</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        Give an option a <code>badge</code>{' '}to show how much is waiting behind it. A count of 0 hides it, so opening
+        Unread clears it here.
+      </Typography>
+      <Inbox />
+      <CodeBlock code={`
+        import { useState } from 'react';
+        import { Tabs } from '@esmalley/react-material-ui';
+
+        const Inbox = () => {
+          const [folder, setFolder] = useState('all');
+          const [unread, setUnread] = useState(3);
+
+          const folders = [
+            { label: 'All', value: 'all' },
+            { label: 'Unread', value: 'unread', badge: unread },
+            { label: 'Sent', value: 'sent' },
+          ];
+
+          const open = (value: string) => {
+            setFolder(value);
+            if (value === 'unread') {
+              setUnread(0);
+            }
+          };
+
+          return <Tabs options={folders} value={folder} onChange={open} ariaLabel='Inbox' />;
+        };
+
+        <Inbox />
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>On a colored bar</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
         Set the background on <code>tabStyle</code>{' '}as well, so the text color is picked to contrast with it. Center
@@ -162,6 +216,7 @@ export default function Page() {
           { name: "label", type: "string", required: true, description: "Text of the tab." },
           { name: "value", type: "string | number", required: true, description: "What onChange is called with." },
           { name: "disabled", type: "boolean", default: "false", description: "Greys the tab out. The arrow keys skip it." },
+          { name: "badge", type: "number", default: "0", description: "A count after the label. 0 hides it, and anything over 99 shows as 99+." },
         ]}
       />
     </div>
