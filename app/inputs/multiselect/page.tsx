@@ -337,7 +337,7 @@ export default function Page() {
         a dropdown use <Typography type='a' href='/inputs/multiple'>MultiPicker</Typography>.
       </Typography>
       <PropsTable
-        note='The menu matches the width of the trigger, the same as Select. Arrow keys move through the rows and Enter toggles one; Space does not. A value with no matching option is dropped from the trigger text and flagged as invalid.'
+        note='The menu matches the width of the trigger, the same as Select. Arrow keys move through the rows and Enter toggles one. After Escape, Enter, Space or the down arrow opens it again. A value with no matching option is dropped from the trigger text and flagged as invalid.'
         rows={[
           { name: 'options', type: 'SelectOption[]', required: true, description: 'The choices, each { label, value }. The same type Select takes, so option arrays are interchangeable.' },
           { name: 'value', type: '(string | number)[]', description: 'The selected values. An empty array means nothing selected. Leave it off to use the input uncontrolled.' },

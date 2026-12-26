@@ -524,7 +524,8 @@ export default function Page() {
             { name: 'icon', type: 'React.JSX.Element', description: 'Leading icon.' },
             { name: 'customLabel', type: 'React.JSX.Element', description: 'Replaces the whole row rendering. The row stays clickable.' },
             { name: 'group', type: 'string', description: 'The first option carrying a given group renders a group header above it.' },
-            { name: 'disabled', type: 'boolean', description: 'Greys the row out and suppresses onSelect.' },
+            { name: 'disabled', type: 'boolean', description: 'Greys the row out, suppresses onSelect, and is skipped by the arrow keys.' },
+            { name: 'selected', type: 'boolean', description: 'Marks the chosen row for a screen reader in a listbox. It does not change how the row looks.' },
             { name: 'onSelect', type: '(option: MenuOption) => void', description: 'Fired on click, and on Enter when the row is the active one.' },
             { name: 'style', type: 'object', description: 'Merged into the row.' },
           ]}
@@ -544,6 +545,10 @@ export default function Page() {
             { name: 'useAnchorWidth', type: 'boolean', default: 'false', description: 'Match the menu width to the anchor. This is how Select lines its dropdown up.' },
             { name: 'elevateAnchor', type: 'boolean', default: 'false', description: 'Leave the anchor undimmed and let clicks reach it, so an input stays readable and usable while the menu is open. A click on the anchor no longer closes the menu.' },
             { name: 'showCloseButton', type: 'boolean', default: 'false', description: 'Adds a sticky close button in the top right.' },
+            { name: 'role', type: "'menu' | 'listbox'", default: "'menu'", description: "What a screen reader announces. Use 'listbox' when the rows are values to pick from." },
+            { name: 'id', type: 'string', description: 'Id of the list, for aria-controls on the anchor. Rows are numbered from it. Generated when omitted.' },
+            { name: 'ariaLabel', type: 'string', description: 'Names the list for a screen reader.' },
+            { name: 'onActiveChange', type: '(id: string | undefined) => void', description: 'Called with the id of the highlighted row. Focus stays on the anchor, so pass it on as aria-activedescendant.' },
             { name: 'style', type: 'React.CSSProperties', default: '{}', description: 'Merged into the menu surface.' },
           ]}
         />
