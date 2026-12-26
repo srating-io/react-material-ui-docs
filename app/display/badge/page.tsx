@@ -20,9 +20,7 @@ const InboxTabs = () => {
   return (
     <div style={{ display: 'flex' }}>
       <Tab title='All' value='all' selected={selected === 'all'} onClick={(e, value) => select(value as string)} />
-      <Badge count={unread} style={{ top: 4, right: 8, transform: 'none' }}>
-        <Tab title='Unread' value='unread' selected={selected === 'unread'} onClick={(e, value) => select(value as string)} />
-      </Badge>
+      <Tab title='Unread' value='unread' badge={unread} selected={selected === 'unread'} onClick={(e, value) => select(value as string)} />
       <Tab title='Sent' value='sent' selected={selected === 'sent'} onClick={(e, value) => select(value as string)} />
     </div>
   );
@@ -35,9 +33,9 @@ export default function Page() {
     <div>
       <Typography type='h5' style={{ marginBottom: 20 }}>Badge</Typography>
       <Typography type='body1' style={{ marginBottom: 10 }}>
-        A count or a dot on the corner of whatever it wraps. Use it on a Tab, a Button, an Avatar or anything else without a
-        badge of its own. IconButton already has a <code>badge</code>{' '}prop, built on this one, so it does not need a
-        wrapper.
+        A count or a dot on the corner of whatever it wraps. Use it on a Button, an Avatar or anything else without a badge
+        of its own. IconButton, Tab and Tabs already take a <code>badge</code>{' '}count, built on this one, so they do not
+        need a wrapper.
       </Typography>
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Count</Typography>
@@ -103,13 +101,13 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>On a Tab</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
-        A count of what is waiting behind a tab. Opening the tab clears it here, and the tab keeps its place when the badge
-        goes away. A Tab is wider than its label, so <code>style</code>{' '}moves the badge in from the corner.
+        A count of what is waiting behind a tab, from the <code>badge</code>{' '}prop of Tab. It sits after the title, and
+        opening the tab clears it here. An option of Tabs takes a <code>badge</code>{' '}too.
       </Typography>
       <InboxTabs />
       <CodeBlock code={`
         import { useState } from 'react';
-        import { Badge, Tab } from '@esmalley/react-material-ui';
+        import { Tab } from '@esmalley/react-material-ui';
 
         const InboxTabs = () => {
           const [selected, setSelected] = useState('all');
@@ -125,9 +123,7 @@ export default function Page() {
           return (
             <div style={{ display: 'flex' }}>
               <Tab title='All' value='all' selected={selected === 'all'} onClick={(e, value) => select(value as string)} />
-              <Badge count={unread} style={{ top: 4, right: 8, transform: 'none' }}>
-                <Tab title='Unread' value='unread' selected={selected === 'unread'} onClick={(e, value) => select(value as string)} />
-              </Badge>
+              <Tab title='Unread' value='unread' badge={unread} selected={selected === 'unread'} onClick={(e, value) => select(value as string)} />
               <Tab title='Sent' value='sent' selected={selected === 'sent'} onClick={(e, value) => select(value as string)} />
             </div>
           );
