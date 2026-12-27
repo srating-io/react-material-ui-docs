@@ -29,6 +29,7 @@ export const sections: Section[] = [
       { value: 'accordion', name: 'Accordion' },
       { value: 'paper', name: 'Paper' },
       { value: 'chip', name: 'Chip' },
+      { value: 'list', name: 'List' },
       { value: 'slab', name: 'Slab' },
       { value: 'tile', name: 'Tile' },
     ],
@@ -77,8 +78,18 @@ export const sections: Section[] = [
       { value: 'button', name: 'Button' },
       { value: 'togglegroup', name: 'ToggleGroup' },
       { value: 'iconbutton', name: 'IconButton' },
+      { value: 'fab', name: 'Fab' },
       { value: 'tab', name: 'Tab' },
       { value: 'tabs', name: 'Tabs' },
+    ],
+  },
+  {
+    value: 'navigation',
+    name: 'Navigation',
+    children: [
+      { value: 'navigationbar', name: 'NavigationBar' },
+      { value: 'appbar', name: 'AppBar' },
+      { value: 'search', name: 'Search' },
     ],
   },
   {

@@ -40,6 +40,7 @@ const SidebarContents = ({
       'text',
       'display',
       'buttons',
+      'navigation',
       'overlay',
       'tables',
     ]),
