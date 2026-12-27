@@ -254,7 +254,7 @@ export default function Page() {
           { name: 'showCloseButton', type: 'boolean', default: 'false', description: 'Adds a sticky close button in the top right.' },
           { name: 'closeOnEscape', type: 'boolean', default: 'true', description: 'Whether Escape calls onClose. Only the overlay on top responds.' },
           { name: 'ariaLabel', type: 'string', description: 'Names the dialog for a screen reader.' },
-          { name: 'paperStyle', type: 'React.CSSProperties', default: '{}', description: "Merged over the default Paper sizing (minWidth 320, maxWidth 500, minHeight 100, padding 16). Ignored when type is 'custom'." },
+          { name: 'paperStyle', type: 'React.CSSProperties', default: '{}', description: "Merged over the default Paper sizing (minWidth 280, maxWidth 560, minHeight 100, padding 24). Ignored when type is 'custom'." },
         ]}
       />
     </div>

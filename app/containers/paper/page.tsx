@@ -131,12 +131,12 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Props</Typography>
       <PropsTable
-        note='In light mode the background is white at every elevation - elevation only changes the shadow. In dark mode it also lightens the surface.'
+        note='In light mode the background is white at every elevation - elevation only changes the shadow. In dark mode it also lightens the surface, in five steps.'
         rows={[
           { name: 'children', type: 'React.ReactNode', required: true, description: 'Surface content.' },
           { name: 'title', type: 'string', default: "''", description: 'Heading (h6) rendered above the surface. Title and surface are one element, so they lay out as a single item in Columns or any grid / flex parent.' },
           { name: 'titleIcon', type: 'React.JSX.Element | null', default: 'null', description: 'Icon shown left of the title. Either prop alone renders the title row.' },
-          { name: 'elevation', type: 'number', default: '3', description: 'Shadow depth, and in dark mode how far the surface lifts toward grey.' },
+          { name: 'elevation', type: 'number', default: '1', description: 'Shadow depth, and in dark mode which surface container color it gets.' },
           { name: 'transparency', type: 'number', default: '0', description: 'Alpha applied to the background, 0 to 1.' },
           { name: 'hover', type: 'boolean', default: 'false', description: 'Adds a hover wash. Pair it with onClick.' },
           { name: 'onClick', type: '(e: React.SyntheticEvent) => void', description: 'Click handler.' },

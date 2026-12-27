@@ -5,6 +5,15 @@ import PropsTable from '../../components/PropsTable';
 
 const SEMANTIC_GROUPS = ['primary', 'secondary', 'info', 'success', 'warning', 'error'] as const;
 
+const ROLE_PAIRS = [
+  ['primary', 'onPrimary'], ['primaryContainer', 'onPrimaryContainer'],
+  ['secondary', 'onSecondary'], ['secondaryContainer', 'onSecondaryContainer'],
+  ['tertiary', 'onTertiary'], ['tertiaryContainer', 'onTertiaryContainer'],
+  ['error', 'onError'], ['errorContainer', 'onErrorContainer'],
+  ['surface', 'onSurface'], ['surfaceContainer', 'onSurfaceVariant'],
+  ['surfaceContainerHighest', 'onSurface'], ['inverseSurface', 'inverseOnSurface'],
+] as const;
+
 const COLOR_SCALES = [
   'grey', 'red', 'pink', 'purple', 'deepPurple', 'indigo', 'blue', 'lightBlue', 'cyan',
   'teal', 'green', 'lightGreen', 'lime', 'yellow', 'amber', 'orange', 'deepOrange', 'brown',
@@ -134,6 +143,26 @@ export default function Page() {
       `} />
       <Divider />
 
+      <Typography type='h6' style={{ marginBottom: 10 }}>Color roles</Typography>
+      <Typography type='body2' style={{ marginBottom: 10 }}>
+        <code>theme.color</code>{' '}holds the Material 3 roles, and is what every component draws with. Each fill has
+        an <code>on</code>{' '}role for the text and icons over it, and every pair is readable in both modes.
+      </Typography>
+      <Columns numberOfColumns={4}>
+        {ROLE_PAIRS.map(([fill, on]) => (
+          <div key={fill} style={{ backgroundColor: theme.color[fill], color: theme.color[on], borderRadius: 12, padding: 12 }}>
+            <Typography type='labelLarge' style={{ color: 'inherit', display: 'block' }}>{fill}</Typography>
+            <Typography type='labelMedium' style={{ color: 'inherit', display: 'block' }}>{on}</Typography>
+          </div>
+        ))}
+      </Columns>
+      <CodeBlock code={`
+        const { color } = useTheme();
+
+        <div style={{ backgroundColor: color.primaryContainer, color: color.onPrimaryContainer }} />
+      `} />
+      <Divider />
+
       <Typography type='h6' style={{ marginBottom: 10 }}>Semantic colors</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
         Six semantic groups, each with <code>main</code>, <code>light</code>{' '}and <code>dark</code>. Reach for
@@ -244,7 +273,8 @@ export default function Page() {
       <Typography type='body2' style={{ marginBottom: 10 }}>
         <code>UXBaseline</code>{' '}takes no props. It renders a single <code>&lt;style&gt;</code>{' '}element that
         resets <code>box-sizing</code>, clears the default body margin, applies <code>background.main</code>{' '}
-        and <code>text.primary</code>{' '}to the body, and normalizes form element fonts. Render it once, inside
+        and <code>text.primary</code>{' '}to the body, and normalizes form element fonts. It also
+        stops animations for someone who asked their system for less motion. Render it once, inside
         the provider.
       </Typography>
       <Divider />

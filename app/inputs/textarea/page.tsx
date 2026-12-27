@@ -27,7 +27,7 @@ export default function Page() {
     <div>
       <Typography type='h5' style={{ marginBottom: 20 }}>Textarea</Typography>
       <Typography type='body1' style={{ marginBottom: 10 }}>
-        A multi-line text field. It shares the whole TextInput prop surface and adds rows, which sets the starting height. The field is vertically resizable and grows from a 46px minimum.
+        A multi-line text field. It shares the whole TextInput prop surface and adds rows, which sets the starting height. The field is vertically resizable and grows from a 48px minimum.
       </Typography>
 
       <Typography type='h6' style={{ marginBottom: 10 }}>The wrapper used below</Typography>
@@ -263,7 +263,7 @@ export default function Page() {
         below are the props specific to this component.
       </Typography>
       <PropsTable
-        note='TextareaProps extends the native textarea attributes. The field has a 46px minimum height and resizes vertically.'
+        note='TextareaProps extends the native textarea attributes. The field has a 48px minimum height and resizes vertically.'
         rows={[
           { name: 'rows', type: 'number', default: '4', description: 'Starting height in rows.' },
           { name: 'formatter', type: '\'text\' | \'number\' | \'money\'', default: '\'text\'', description: 'Same transform and validation as TextInput.' },

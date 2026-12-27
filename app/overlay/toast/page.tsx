@@ -21,7 +21,7 @@ export default function Page() {
     <div>
       <Typography type='h5' style={{ marginBottom: 20 }}>Toast</Typography>
 
-      <Typography type='body1' style={{ marginBottom: 10 }}>Toasts are informational popups that fade after a few seconds. Toast.tsx styles two severities specially &mdash; <code>success</code>{' '}and <code>error</code> &mdash; and renders every other value, including <code>info</code>, with the neutral info treatment.</Typography>
+      <Typography type='body1' style={{ marginBottom: 10 }}>Toasts are informational popups that fade after a few seconds. The type picks the icon and its color: <code>success</code>, <code>error</code>, and <code>info</code>{' '}for anything else. The box looks the same for all of them.</Typography>
       <Typography type='body1' style={{ marginBottom: 10 }}>Mount a single <code>&lt;Toast /&gt;</code>{' '}near the root of your application. <code>getToaster()</code>{' '}returns a shared singleton, so any code anywhere in the app can raise a toast without prop drilling.</Typography>
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Trigger Toasts</Typography>

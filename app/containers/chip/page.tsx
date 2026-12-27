@@ -142,8 +142,8 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Count</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
-        <code>count</code>{' '}adds a colored box at the end of the chip. <code>square</code>{' '}swaps the pill
-        for squared corners, and works with or without a count.
+        <code>count</code>{' '}adds a colored box at the end of the chip. <code>square</code>{' '}tightens
+        the corners, and works with or without a count.
       </Typography>
       <CountChips />
       <CodeBlock code={`
@@ -172,7 +172,7 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Count color</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
-        The box is blue, and green when the chip is filled. <code>countStyle</code>{' '}overrides either; the
+        The box gets darker when the chip is filled. <code>countStyle</code>{' '}overrides either; the
         number is white unless you also pass a <code>color</code>.
       </Typography>
       <Chip title='Overdue' value='overdue' count={4} countStyle={{ backgroundColor: theme.red[700] }} square />
@@ -193,7 +193,7 @@ export default function Page() {
           { name: 'value', type: 'string | number', required: true, description: 'Passed back as the second argument to onClick and onDelete.' },
           { name: 'count', type: 'string | number', description: 'Shown in a colored box at the end of the chip. Zero is shown.' },
           { name: 'countStyle', type: 'React.CSSProperties', default: '{}', description: 'Merged last onto the count box. Set backgroundColor to change its color.' },
-          { name: 'square', type: 'boolean', default: 'false', description: 'Squared corners instead of a pill.' },
+          { name: 'square', type: 'boolean', default: 'false', description: 'Tighter corners.' },
           { name: 'filled', type: 'boolean', description: 'Solid fill instead of the outlined treatment. On a clickable chip, pass true or false so screen readers announce whether it is selected.' },
           { name: 'onClick', type: '(e: React.SyntheticEvent, value) => void', description: 'Makes the chip interactive: pointer cursor, hover shade, tab stop, Enter and Space.' },
           { name: 'onDelete', type: '(e: React.SyntheticEvent, value) => void', description: 'Adds a trailing cancel icon with its own tab stop and Enter/Space handling.' },

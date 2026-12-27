@@ -135,7 +135,7 @@ export default function Page() {
           { name: 'htmlType', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'The native type attribute. Defaults to button so the component never submits a form unintentionally.' },
           { name: 'disabled', type: 'boolean', default: 'false', description: 'Greys the button out and removes the hover treatment.' },
           { name: 'ink', type: 'boolean', default: 'false', description: 'Renders a transparent, text-only button instead of a filled one.' },
-          { name: 'outline', type: 'boolean', default: 'false', description: 'Renders a transparent button with a border in the text color. Wins over ink when both are set.' },
+          { name: 'outline', type: 'boolean', default: 'false', description: 'Renders a transparent button with a light border. Wins over ink when both are set.' },
           { name: 'autoFocus', type: 'boolean', default: 'false', description: 'Focuses the button on mount.' },
           { name: 'startIcon', type: 'React.JSX.Element | null', default: 'null', description: 'Rendered before the title.' },
           { name: 'endIcon', type: 'React.JSX.Element | null', default: 'null', description: "Rendered after the title. Replaces the arrow that type='select' would add." },

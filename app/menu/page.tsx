@@ -525,7 +525,7 @@ export default function Page() {
             { name: 'customLabel', type: 'React.JSX.Element', description: 'Replaces the whole row rendering. The row stays clickable.' },
             { name: 'group', type: 'string', description: 'The first option carrying a given group renders a group header above it.' },
             { name: 'disabled', type: 'boolean', description: 'Greys the row out, suppresses onSelect, and is skipped by the arrow keys.' },
-            { name: 'selected', type: 'boolean', description: 'Marks the chosen row for a screen reader in a listbox. It does not change how the row looks.' },
+            { name: 'selected', type: 'boolean', description: 'Highlights the chosen row in a listbox, and marks it for a screen reader.' },
             { name: 'onSelect', type: '(option: MenuOption) => void', description: 'Fired on click, and on Enter when the row is the active one.' },
             { name: 'style', type: 'object', description: 'Merged into the row.' },
           ]}
