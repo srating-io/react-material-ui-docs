@@ -110,7 +110,7 @@ const Header = () => {
       {
         compactSearch ?
           <IconButton aria-label = 'Search' style = {iconStyle} value = 'search' icon = {<SearchIcon />} onClick = {() => setFullSearch(true)} /> :
-          <div style = {{ marginRight: 5 }}><Search /></div>
+          <div style = {{ width: 280, marginRight: 5 }}><Search /></div>
       }
       <Tooltip text={modeLabel}>
         <IconButton
