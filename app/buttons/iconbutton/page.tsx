@@ -90,7 +90,7 @@ export default function Page() {
           { name: 'autoFocus', type: 'boolean', default: 'false', description: 'Focuses the button on mount.' },
           { name: 'badge', type: 'number', default: '0', description: 'Count bubble on the bottom right. 0 hides it, anything over 99 shows 99+.' },
           { name: 'style', type: 'React.CSSProperties', default: '{}', description: 'Applied to the inner button.' },
-          { name: 'containerStyle', type: 'React.CSSProperties', default: '{}', description: 'Applied to the wrapper. Accepts a nested hover block.' },
+          { name: 'containerStyle', type: 'React.CSSProperties', default: '{}', description: 'Applied to the wrapper, which is at least 40px unless you set its width and height here. Accepts a nested hover block.' },
           { name: 'ref', type: 'RefObject<HTMLDivElement> | null', default: 'null', description: 'Attaches to the wrapper.' },
         ]}
       />

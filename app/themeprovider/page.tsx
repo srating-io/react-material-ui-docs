@@ -102,7 +102,7 @@ export default function Page() {
 
       <Typography type='h6' style={{ marginBottom: 10 }}>Reading the theme</Typography>
       <Typography type='body2' style={{ marginBottom: 10 }}>
-        <code>useTheme()</code>{' '}returns the resolved palette. It is a plain object &mdash; read tokens off it
+        <code>useTheme()</code>{' '}returns the resolved palette. It is a plain object, shared by every component, so do not change it &mdash; read tokens off it
         directly rather than hardcoding a color anywhere.
       </Typography>
       <CodeBlock code={`
