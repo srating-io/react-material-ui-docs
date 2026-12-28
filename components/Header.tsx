@@ -69,7 +69,7 @@ const Header = () => {
 
 
   // Narrow screens trade the whole toolbar for a full-width search box.
-  const compactSearch = width < 625;
+  const compactSearch = width < 650;
 
   if (compactSearch && fullSearch) {
     return (
